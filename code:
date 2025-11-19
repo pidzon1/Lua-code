@@ -1,0 +1,26 @@
+local char = script.Parent
+local head = char:FindFirstChild("Head")
+local chatService = game:GetService("Chat")
+
+local messages = {
+    "wsg",
+    "wanna be teleported?",
+    "well.. (teleporting)!"
+}
+
+local clickDetector = char:WaitForChild("ClickDetector")
+
+local function onClick(player)
+    for i, msg in ipairs(messages) do
+        chatService:Chat(head, msg)  -- NPC mówi w chmurce
+        task.wait(2)  -- czas wyświetlania chmurki
+    end
+
+    -- Teleport po ostatniej wiadomości
+    local teleportPoint = workspace:FindFirstChild("TeleportPoint")
+    if teleportPoint then
+        player.Character:SetPrimaryPartCFrame(CFrame.new(teleportPoint.Position))
+    end
+end
+
+clickDetector.MouseClick:Connect(onClick)
